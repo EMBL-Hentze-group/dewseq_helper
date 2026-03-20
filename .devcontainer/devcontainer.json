@@ -1,0 +1,31 @@
+{
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "mounts": [
+    "source=/home/sahadeva/workspace/DEWSeq_helper,target=/workspace,type=bind"
+  ],
+  // source: https://buildsoftwaresystems.com/post/sync-linux-devcontainer-user-with-host/
+  "features": {
+    "./features/user-sync": {
+
+      // Pass the host username as a feature option
+
+      "username": "${localEnv:USER}"
+
+    }
+
+  },
+
+  "remoteUser": "${localEnv:USER}",
+
+  "updateContainerUserID": true,
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Posit.air-vscode",
+        "REditorSupport.r"
+      ]
+    }
+  }
+}

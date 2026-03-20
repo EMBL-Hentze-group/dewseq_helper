@@ -1,0 +1,10 @@
+Package: DEWSeqHelper
+Title: DEWSeq Helper Package
+Version: 0.1.0
+Authors@R: person("First", "Last", email = "your@email.com", role = c("aut", "cre"))
+Description: Basic helper functions for DEWSeq analysis.
+Imports:
+    GenomicRanges
+License: MIT
+Encoding: UTF-8
+LazyData: true
