@@ -1,23 +1,34 @@
 #' @export
-#' @imprtFrom methods as is
-#' @importFrom dplyr mutate
-#' @importFrom dplyr select
-#' @importFrom GenomicRanges findOverlaps
-#' @importFrom GenomicRanges makeGRangesFromDataFrame
-#' @importFrom GenomicRanges pintersect
-#' @importFrom GenomicRanges sort
+#' @importFrom methods as is
+#' @importFrom dplyr mutate select
+#' @importFrom GenomicRanges findOverlaps makeGRangesFromDataFrame pintersect sort
+#' @importFrom S4Vectors queryHits subjectHits
 #' @importFrom IRanges width
 #' @title region overlap
-#' @description Find overlaps between a region and a bed file. The bed file MUST be stranded, should have at least 6 columns: chrom, start, end, name, score, strand.
+#' @description Find overlap between regions and structure annotation in bed file. The structure annotaion should be in bed6 format.
+#' @param region A data.frame containing the regions to be analyzed. See \code{\link[DEWSeq]{extractRegions}}
+#' @param bed structure annotations in bed6 format
+#' @param seqname The column name in \code{region} that contains the sequence names (e.g. chromosome names). Default is "chromosome".
+#' @param start The column name in \code{region} that contains the start positions of the regions. Default is "region_begin".
+#' @param end The column name in \code{region} that contains the end positions of the regions. Default is "region_end".
+#' @param strand The column name in \code{region} that contains the strand information of the regions. Default is "strand".
+#' @param starts_are_0based A logical value indicating whether the start positions in \code{region} are 0-based (TRUE) or 1-based (FALSE). Default is TRUE.
+#' @param column_prefix A character string to prefix the new columns added to the output data.frame. Default is "motif".
+#' @return A data.frame with the same columns as \code{region} plus the following new columns:
+#' \itemize{
+#'   \item <<column_prefix>>_start: start position of the structure within the region
+#'   \item <<column_prefix>>_end: end position of the structure within the region
+#'   \item <<column_prefix>>_span: The length of the structure that is covered within the region.
+#'   \item <<column_prefix>>_fraction: The fraction of the structure that is covered within the region. For example, if a structure has a span of 100bp and the overlap with the region is 20bp, then the fraction is 0.2. }
 structure_overlap <- function(
-    region,
-    bed,
-    region_seqname = "chromosome",
-    region_start = "region_begin",
-    region_end = "region_end",
-    region_strand = "strand",
-    starts_are_0based = TRUE,
-    column_prefix = "bed_overlap"
+  region,
+  bed,
+  seqname = "chromosome",
+  start = "region_begin",
+  end = "region_end",
+  strand = "strand",
+  starts_are_0based = TRUE,
+  column_prefix = "bed_overlap"
 ) {
   if (dim(bed)[2] < 6) {
     stop(
@@ -38,10 +49,10 @@ structure_overlap <- function(
   )
   region_gr <- makeGRangesFromDataFrame(
     df = region,
-    seqnames.field = region_seqname,
-    start.field = region_start,
-    end.field = region_end,
-    strand.field = region_strand,
+    seqnames.field = seqname,
+    start.field = start,
+    end.field = end,
+    strand.field = strand,
     starts.in.df.are.0based = starts_are_0based,
     keep.extra.columns = TRUE,
     ignore.strand = FALSE
@@ -82,26 +93,38 @@ structure_overlap <- function(
 
 #' @export
 #' @importFrom methods as is
-#' @importFrom dplyr mutate
-#' @importFrom dplyr if_else
-#' @importFrom GenomicRanges findOverlaps
-#' @importFrom GenomicRanges makeGRangesFromDataFrame
-#' @importFrom GenomicRanges pintersect
-#' @importFrom GenomicRanges distanceToNearest
-#' @importFrom GenomicRanges sort
+#' @importFrom dplyr if_else mutate
+#' @importFrom GenomicRanges makeGRangesFromDataFrame findOverlaps pintersect distanceToNearest sort
+#' @importFrom S4Vectors queryHits subjectHits mcols
 #' @importFrom IRanges width
+#' @importFrom BiocGenerics start end strand
 #' @title motif distance
-#' @description Find overlaps between a region and a bed file, find overlap between regions and motifs, and  for regions without motif overlap, compute the distance to the nearest motif. The bed file MUST be stranded, should have at least 6 columns: chrom, start, end, name, score, strand.
+#' @description Find overlap between regions and motifs in bed file, and  for regions without motif overlap, compute the distance to the nearest motif. The motif bed file MUST be in bed6 format.
+#' @param region A data.frame containing the regions to be analyzed. See \code{\link[DEWSeq]{extractRegions}}
+#' @param bed motif annotations in bed6 format
+#' @param seqname The column name in \code{region} that contains the sequence names (e.g. chromosome names). Default is "chromosome".
+#' @param start The column name in \code{region} that contains the start positions of the regions. Default is "region_begin".
+#' @param end The column name in \code{region} that contains the end positions of the regions. Default is "region_end".
+#' @param strand The column name in \code{region} that contains the strand information of the regions. Default is "strand".
+#' @param name The column name in \code{region} that contains the unique identifier for each region. Default is "regionStartId".
+#' @param starts_are_0based A logical value indicating whether the start positions in \code{region} are 0-based (TRUE) or 1-based (FALSE). Default is TRUE.
+#' @param column_prefix A character string to prefix the new columns added to the output data.frame. Default is "motif".
+#' @return A data.frame with the same columns as \code{region} plus the following new columns:
+#' \itemize{
+#'   \item <<column_prefix>>_count: The number of motifs overlapping with each region.
+#'   \item <<column_prefix>>_span: The total span of the overlapping motifs within each region.
+#'   \item <<column_prefix>>_fraction: The fraction of the region that is covered by the overlapping motifs.
+#'   \item distance_to_nearest_<<column_prefix>>: The distance from each region to the nearest motif. For regions that overlap with motifs, this value is set to 0. For regions that do not overlap with any motifs, this value is the distance to the nearest motif, with a negative sign if the nearest motif is upstream of the region (relative to strand).}
 motif_distance <- function(
-    region,
-    bed,
-    seqname = "chromosome",
-    start = "region_begin",
-    end = "region_end",
-    strand = "strand",
-    name = "regionStartId",
-    starts_are_0based = TRUE,
-    column_prefix = "motif"
+  region,
+  bed,
+  seqname = "chromosome",
+  start = "region_begin",
+  end = "region_end",
+  strand = "strand",
+  name = "regionStartId",
+  starts_are_0based = TRUE,
+  column_prefix = "motif"
 ) {
   if (dim(bed)[2] < 6) {
     stop(
@@ -148,8 +171,8 @@ motif_distance <- function(
       width() |>
       tapply(queryHits(ov), sum, default = 0)
     motif_fraction <- motif_spans /
-      width(motif_gr[subjectHits(ov)]) |>
-      tapply(queryHits(ov), sum, default = 0)
+      width(bed_gr[subjectHits(ov)]) |>
+        tapply(queryHits(ov), sum, default = 0)
     motif_index <- as.numeric(names(motif_spans))
     region_gr$motif_span[motif_index] <- motif_spans
     region_gr$motif_fraction[motif_index] <- motif_fraction
