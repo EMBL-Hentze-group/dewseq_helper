@@ -1,10 +1,20 @@
 Package: DEWSeqHelper
 Title: DEWSeq Helper Package
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: person("First", "Last", email = "your@email.com", role = c("aut", "cre"))
 Description: Basic helper functions for DEWSeq analysis.
 Imports:
+    methods,
+    dplyr,
+    BiocGenerics,
+    S4Vectors,
+    IRanges,
     GenomicRanges
+Depends:
+    R (>= 4.1.0)
+Suggests:
+    DEWSeq
 License: MIT
 Encoding: UTF-8
 LazyData: true
+RoxygenNote: 7.3.3
