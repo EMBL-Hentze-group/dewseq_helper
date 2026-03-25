@@ -1,3 +1,5 @@
 R
 inst
 man
+^.*\.Rproj$
+^\.Rproj\.user$
