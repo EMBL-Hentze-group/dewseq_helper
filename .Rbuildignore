@@ -1,5 +1,5 @@
-R
-inst
-man
 ^.*\.Rproj$
 ^\.Rproj\.user$
+.devcontainer
+.vscode
+test_data
