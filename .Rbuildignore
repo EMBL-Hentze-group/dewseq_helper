@@ -2,4 +2,5 @@
 ^\.Rproj\.user$
 .devcontainer
 .vscode
+.lintr
 test_data
