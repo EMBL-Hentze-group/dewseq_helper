@@ -3,7 +3,7 @@
     "dockerfile": "Dockerfile"
   },
   "mounts": [
-    "source=/home/sahadeva/workspace/DEWSeq_helper,target=/workspace,type=bind"
+    "source=/home/sahadeva/workspace/DEWSeqHelper,target=/workspace,type=bind"
   ],
   // source: https://buildsoftwaresystems.com/post/sync-linux-devcontainer-user-with-host/
   "features": {
