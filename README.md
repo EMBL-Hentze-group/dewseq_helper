@@ -23,6 +23,18 @@ cd dewseqhelper
 > library(remotes)
 > install_local("DEWSeqHelper_<version>.tar.gz")
 ```
+
+### Build manual
+
+**:warning:** This section assumes that you have either [texlive](https://tug.org/texlive/) or an equilent complier installed in your system, or that you are developing inside a dev container environment defined [here](.devcontainer/).
+
+```R
+> library(devtools)
+> manual_dir <- "./manual"
+> if(!dir.exists(manual_dir)) {dir.create(manual_dir)}
+> build_manual(path = manual_dir)
+```
+
 ## Functions
 
 Refer the [manual](manual/DEWSeqHelper_0.3.1.pdf)
