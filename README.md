@@ -25,4 +25,4 @@ cd dewseqhelper
 ```
 ## Functions
 
-Refer [documentation](docs/reference/index.html)
+Refer the [manual](manual/DEWSeqHelper_0.3.0.pdf)
