@@ -7,7 +7,7 @@
 #' @title region count stats
 #' @description Calculate the median, mean, and sum of normalized counts
 #'     per sample for each region.
-#' @param region A data.frame containing the regions to be analyzed.
+#' @param regions A data.frame containing the regions to be analyzed.
 #'     See \code{\link[DEWSeq]{extractRegions}}
 #' @param counts A data.frame containing counts per window.
 #'     use: assay(dewseq_obj, normalized=TRUE) |> as.data.frame() |>
@@ -92,6 +92,7 @@ regionCountStats <- function(
 }
 
 #' @keywords internal
+#' @importFrom stats median
 #' @importFrom dplyr summarise pull
 #' @importFrom tidyr pivot_wider
 #' @importFrom tidyselect all_of

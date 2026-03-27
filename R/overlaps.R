@@ -8,23 +8,23 @@
 #' @title region overlap
 #' @description Find overlap between regions and structure annotation in bed
 #'     file. The structure annotaion should be in bed6 format.
-#' @param region A data.frame containing the regions to be analyzed.
+#' @param regions A data.frame containing the regions to be analyzed.
 #'     See \code{\link[DEWSeq]{extractRegions}}
 #' @param bed structure annotations in bed6 format
-#' @param seqname The column name in \code{region} that contains the
+#' @param seqname The column name in \code{regions} that contains the
 #'      sequence names (e.g. chromosome names). Default is \code{chromosome}.
-#' @param start The column name in \code{region} that contains the
+#' @param start The column name in \code{regions} that contains the
 #'      start positions of the regions. Default is \code{region_begin}.
-#' @param end The column name in \code{region} that contains the
+#' @param end The column name in \code{regions} that contains the
 #'      end positions of the regions. Default is \code{region_end}.
-#' @param strand The column name in \code{region} that contains the
+#' @param strand The column name in \code{regions} that contains the
 #'      strand information of the regions. Default is \code{strand}.
 #' @param startsAre0based A logical value indicating whether the
-#'       start positions in \code{region} are 0-based (TRUE) or 1-based (FALSE).
+#'       start positions in \code{regions}: 0-based (TRUE) or 1-based (FALSE).
 #'       Default is \code{TRUE}.
 #' @param columnPrefix A character string to prefix the new columns added to the
 #'       output data.frame. Default is \code{motif}.
-#' @return A data.frame with the same columns as \code{region} plus the
+#' @return A data.frame with the same columns as \code{regions} plus the
 #'       following new columns:
 #' \itemize{
 #'   \item <<columnPrefix>>_start: start position of the
@@ -37,7 +37,7 @@
 #'       is 100bp long and the overlap within the region is 20bp,
 #'       then the fraction is 0.2. }
 structureOverlap <- function(
-  region,
+  regions,
   bed,
   seqname = "chromosome",
   start = "region_begin",
@@ -64,7 +64,7 @@ structureOverlap <- function(
     ignore.strand = FALSE
   )
   regionGr <- makeGRangesFromDataFrame(
-    df = region,
+    df = regions,
     seqnames.field = seqname,
     start.field = start,
     end.field = end,
@@ -76,7 +76,7 @@ structureOverlap <- function(
   overlaps <- findOverlaps(bedGr, regionGr, ignore.strand = FALSE)
   if (length(overlaps) == 0) {
     warning("No overlaps found between regionGr and bedGr.")
-    return(region)
+    return(regions)
   }
   intersectGr <- pintersect(
     bedGr[queryHits(overlaps)],
@@ -98,7 +98,7 @@ structureOverlap <- function(
     as.data.frame() |>
     select(-width)
   colnames(allHits) <- c(
-    colnames(region),
+    colnames(regions),
     paste0(columnPrefix, "_start"),
     paste0(columnPrefix, "_end"),
     paste0(columnPrefix, "_span"),
@@ -119,24 +119,24 @@ structureOverlap <- function(
 #' @description Find overlap between regions and motifs in bed file, and
 #'     for regions without motif overlap, compute the distance to the nearest.
 #'     The motif bed file MUST be in bed6 format.
-#' @param region A data.frame containing the regions to be analyzed.
+#' @param regions A data.frame containing the regions to be analyzed.
 #'     See \code{\link[DEWSeq]{extractRegions}}
 #' @param bed motif annotations in bed6 format
-#' @param seqname The column name in \code{region} that contains the sequence names (e.g. chromosome names). Default is "chromosome".
-#' @param start The column name in \code{region} that contains the start positions of the regions. Default is "region_begin".
-#' @param end The column name in \code{region} that contains the end positions of the regions. Default is "region_end".
-#' @param strand The column name in \code{region} that contains the strand information of the regions. Default is "strand".
-#' @param name The column name in \code{region} that contains the unique identifier for each region. Default is "regionStartId".
-#' @param startsAre0based A logical value indicating whether the start positions in \code{region} are 0-based (TRUE) or 1-based (FALSE). Default is TRUE.
+#' @param seqname The column name in \code{regions} that contains the sequence names (e.g. chromosome names). Default is "chromosome".
+#' @param start The column name in \code{regions} that contains the start positions of the regions. Default is "region_begin".
+#' @param end The column name in \code{regions} that contains the end positions of the regions. Default is "region_end".
+#' @param strand The column name in \code{regions} that contains the strand information of the regions. Default is "strand".
+#' @param name The column name in \code{regions} that contains the unique identifier for each region. Default is "regionStartId".
+#' @param startsAre0based A logical value indicating whether the start positions in \code{regions} are 0-based (TRUE) or 1-based (FALSE). Default is TRUE.
 #' @param columnPrefix A character string to prefix the new columns added to the output data.frame. Default is "motif".
-#' @return A data.frame with the same columns as \code{region} plus the following new columns:
+#' @return A data.frame with the same columns as \code{regions} plus the following new columns:
 #' \itemize{
 #'   \item <<columnPrefix>>_count: The number of motifs overlapping with each region.
 #'   \item <<columnPrefix>>_span: The total span of the overlapping motifs within each region.
 #'   \item <<columnPrefix>>_fraction: The fraction of the region that is covered by the overlapping motifs.
 #'   \item distance_to_nearest_<<columnPrefix>>: The distance from each region to the nearest motif. For regions that overlap with motifs, this value is set to 0. For regions that do not overlap with any motifs, this value is the distance to the nearest motif, with a negative sign if the nearest motif is upstream of the region (relative to strand).}
 motifDistance <- function(
-  region,
+  regions,
   bed,
   seqname = "chromosome",
   start = "region_begin",
@@ -164,7 +164,7 @@ motifDistance <- function(
     ignore.strand = FALSE
   )
   regionGr <- makeGRangesFromDataFrame(
-    df = region,
+    df = regions,
     seqnames.field = seqname,
     start.field = start,
     end.field = end,
@@ -173,7 +173,7 @@ motifDistance <- function(
     keep.extra.columns = TRUE,
     ignore.strand = FALSE
   )
-  names(regionGr) <- region[[name]]
+  names(regionGr) <- regions[[name]]
   ## find overlaps first
   ov <- findOverlaps(regionGr, bedGr, ignore.strand = FALSE)
   # new columns
