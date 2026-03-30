@@ -164,7 +164,8 @@ regionCountStats <- function(
 
 #' @export
 #' @importFrom methods as is
-#' @importFrom dplyr select mutate inner_join left_join
+#' @importFrom dplyr filter select mutate inner_join left_join
+#' @importFrom rlang .data
 #' @importFrom tidyr pivot_longer
 #' @importFrom tidyselect all_of
 #' @title window count stats
@@ -177,8 +178,7 @@ regionCountStats <- function(
 #'       rownames_to_column("unique_id")
 #' @param countsIdCol unique identifier column name in \code{windows}
 #'    and \code{counts} data.frames
-#' @param sampleGroup A named list of character vectors
-#' #' @param sampleGroup A named list of character vectors
+#' @param sampleGroup A named list of character vectors,
 #'     each vector contains the samples belonging to a specific group.
 #'     The names of the list elements will be used as group identifiers.
 #' @return A data.frame with the following columns:
