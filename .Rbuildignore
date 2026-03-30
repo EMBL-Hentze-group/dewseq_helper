@@ -1,7 +1,9 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^.*\.pdf$
 .devcontainer
 .vscode
 .lintr
 test_data
 manual
+Rlib
