@@ -1,6 +1,6 @@
 Package: DEWSeqHelper
 Title: DEWSeq Helper Package
-Version: 0.3.3
+Version: 0.4.0
 Authors@R: person("Sudeep", "Sahadevan", email = "biohentze@embl.de", role = c("aut", "cre"))
 Description: Basic helper functions for DEWSeq analysis.
 Imports:

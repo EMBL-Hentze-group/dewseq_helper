@@ -3,6 +3,7 @@
 export(motifDistance)
 export(regionCountStats)
 export(structureOverlap)
+export(windowCountStats)
 importFrom(BiocGenerics,end)
 importFrom(BiocGenerics,start)
 importFrom(BiocGenerics,strand)
