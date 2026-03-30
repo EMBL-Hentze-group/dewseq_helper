@@ -3,3 +3,5 @@ test_data/
 inst
 man
 *.tar.gz
+.Rprofile
+Rlib/
