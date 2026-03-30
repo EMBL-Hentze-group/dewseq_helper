@@ -37,4 +37,4 @@ cd dewseqhelper
 
 ## Functions
 
-Refer the [manual](manual/DEWSeqHelper_0.3.1.pdf)
+Refer the [manual](manual/DEWSeqHelper_0.3.3.pdf)
