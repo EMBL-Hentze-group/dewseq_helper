@@ -5,7 +5,7 @@
 #' @importFrom GenomicRanges pintersect sort
 #' @importFrom S4Vectors queryHits subjectHits
 #' @importFrom IRanges width
-#' @title region overlap
+#' @title structure overlap
 #' @description Find overlap between regions and structure annotation in bed
 #'     file. The structure annotaion should be in bed6 format.
 #' @param regions A data.frame containing the regions to be analyzed.
@@ -231,7 +231,7 @@ motifDistance <- function(
   regionDf <- as.data.frame(regionGr) |>
     select(-width)
   colnames(regionDf) <- c(
-    colnames(region),
+    colnames(regions),
     paste0(columnPrefix, "_count"),
     paste0(columnPrefix, "_span"),
     paste0(columnPrefix, "_fraction"),
