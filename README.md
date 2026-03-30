@@ -26,7 +26,7 @@ cd /path/to/dewseqhelper
 
 ### Build manual
 
-**:warning:** This section assumes that you have either [texlive](https://tug.org/texlive/) or an equilent complier installed in your system, or that you are developing inside a dev container environment defined [here](.devcontainer/).
+**:warning:** This section assumes that you have either [texlive](https://tug.org/texlive/) or an equilent latex distribution installed in your system, or that you are developing inside a dev container environment defined [here](.devcontainer/).
 
 ```R
 > library(devtools)
