@@ -7,7 +7,7 @@ Some helper functions to add specific gene annotation and region intersection to
 clone this repo and make sure that [BiocManager](https://cran.r-project.org/web/packages/BiocManager/vignettes/BiocManager.html) package is already installed
 
 ```bash
-cd dewseqhelper
+cd /path/to/dewseqhelper
 ```
 
 ```R
