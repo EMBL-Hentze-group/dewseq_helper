@@ -1,7 +1,6 @@
 test_data/
 .Rproj.user
 inst
-man
 *.tar.gz
 .Rprofile
 Rlib/
