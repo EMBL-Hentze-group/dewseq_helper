@@ -1,8 +1,14 @@
 # DEWSeq helper
 
-Some helper functions to add specific gene annotation and region intersection to DEWSeq results
+This package contains helper functions to add specific gene annotation and region intersection to [DEWSeq](https://bioconductor.org/packages//release/bioc/html/DEWSeq.html) results
 
 ## How to install this package
+
+### Dependencies
+
+```R
+> install.packages(c("devtools", "BiocManager"))
+```
 
 clone this repo and make sure that [BiocManager](https://cran.r-project.org/web/packages/BiocManager/vignettes/BiocManager.html) package is already installed
 
